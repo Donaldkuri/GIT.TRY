@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NetCab — High-Speed Connectivity in East New Britain</title>
+  <meta name="description" content="NetCab — Fiber internet, mobile & business solutions in Kokopo, East New Britain, PNG. Reliable, fast connectivity."/>
+  <style>
+    :root{
+      --bg:#071017;
+      --card:#0b1720;
+      --muted:#96a6b3;
+      --accent-blue:#00a8ff;
+      --accent-cyan:#00ffd5;
+      --accent-orange:#ff7a18;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg) 0%, #031018 100%);
+      color:#e6f4ff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+      overflow-x:hidden;
+    }
+
+    /* NAV */
+    header{
+      position:sticky;
+      top:0;
+      z-index:60;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(4,12,18,0.6), rgba(4,12,18,0.35));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .nav{
+      max-width:var(--max-width);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      padding:12px 20px;
+      justify-content:space-between;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 20px rgba(0,168,255,0.12), 0 1px 0 rgba(255,255,255,0.02) inset;
+      font-weight:700;font-size:18px;
+    }
+    .brand h1{font-size:16px;margin:0;letter-spacing:0.3px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{
+      color:var(--muted);
+      text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600;font-size:14px;
+      transition:all .22s ease;
+    }
+    nav a:hover{color:var(--accent-cyan);transform:translateY(-2px)}
+    .cta{
+      display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--accent-blue),var(--accent-orange));
+      color:#041117;padding:8px 14px;border-radius:12px;font-weight:700;box-shadow:0 6px 24px rgba(0,168,255,0.12);
+    }
+
+    /* Hamburger for mobile */
+    .hamburger{display:none;background:transparent;border:0;color:var(--muted);font-size:22px}
+    @media (max-width:900px){
+      nav{position:fixed;right:14px;top:64px;background:linear-gradient(180deg, rgba(3,11,15,0.85), rgba(3,11,15,0.95));backdrop-filter: blur(6px);padding:12px;border-radius:12px;flex-direction:column;gap:6px;display:none}
+      nav.open{display:flex}
+      .hamburger{display:block}
+    }
+
+    main{max-width:var(--max-width);margin:0 auto;padding:28px 20px 80px}
+
+    /* HERO */
+    .hero{
+      position:relative;
+      min-height:70vh;
+      display:flex;align-items:center;gap:32px;
+      padding:36px;border-radius:16px;overflow:hidden;
+      background:
+        radial-gradient(800px 400px at 10% 20%, rgba(0,168,255,0.06), transparent 6%),
+        radial-gradient(700px 300px at 90% 80%, rgba(255,122,24,0.05), transparent 6%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .hero-inner{display:flex;flex-direction:row;align-items:center;gap:36px;width:100%}
+    .hero-left{flex:1;min-width:260px}
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-blue));color:#02131a;font-weight:700;font-size:13px}
+    h2{font-size:36px;margin:12px 0 12px;line-height:1.02}
+    p.lead{color:var(--muted);max-width:56ch;margin-bottom:18px}
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700;background:transparent;border:1px solid rgba(255,255,255,0.04);
+      color:var(--accent-cyan);transition:all .22s ease;backdrop-filter: blur(6px)
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent-blue),var(--accent-cyan));color:#02131a;box-shadow:0 10px 30px rgba(0,168,255,0.12)}
+    .btn:hover{transform:translateY(-6px)}
+    .hero-stats{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap}
+    .stat{background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);padding:10px 12px;border-radius:10px;font-weight:700;color:var(--muted)}
+    .stat b{display:block;color:var(--accent-cyan);font-size:20px}
+
+    /* hero visual / parallax */
+    .hero-right{flex:1;display:flex;justify-content:center;align-items:center;min-height:260px;position:relative}
+    .device{
+      width:100%;max-width:480px;height:320px;border-radius:16px;background:linear-gradient(180deg,#071a25,#04202a);box-shadow:0 30px 90px rgba(0,0,0,0.6);
+      position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+    }
+    .fiber-lines{
+      position:absolute;inset:0;pointer-events:none;opacity:0.9;
+      background-image:radial-gradient(circle at 10% 10%, rgba(0,168,255,0.06), transparent 2%),
+                        radial-gradient(circle at 90% 90%, rgba(255,122,24,0.04), transparent 2%);
+      mix-blend-mode:screen;
+    }
+    .signal{
+      position:absolute;left:22px;bottom:22px;background:linear-gradient(90deg,var(--accent-blue),var(--accent-cyan));
+      color:#001216;padding:10px 12px;border-radius:10px;font-weight:700;box-shadow:0 8px 22px rgba(0,168,255,0.08);
+      transform:translateY(0);transition:transform .5s ease;
+    }
+    .device:hover .signal{transform:translateY(-10px)}
+    .device .glow{position:absolute;right:-60px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(0,168,255,0.08), transparent 20%);filter:blur(36px);opacity:0.9}
+
+    /* SECTIONS */
+    section{padding:64px 0}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+    .section-title h3{margin:0;font-size:20px}
+    .section-title p{margin:0;color:var(--muted);font-size:14px}
+
+    /* SERVICES */
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{
+      background:linear-gradient(180deg,var(--card), transparent);
+      border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03);
+      transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s;
+      cursor:default;overflow:hidden;position:relative;
+    }
+    .service:hover{transform:translateY(-12px);box-shadow:0 24px 60px rgba(0,0,0,0.6)}
+    .service .icon{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-blue));display:flex;align-items:center;justify-content:center;font-weight:800;color:#001118;margin-bottom:12px}
+    .service h4{margin:0 0 8px}
+    .service p{color:var(--muted);margin:0}
+
+    @media (max-width:1000px){
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .hero-inner{flex-direction:column-reverse}
+      .services-grid{grid-template-columns:1fr}
+      .hero{min-height:60vh;padding:22px}
+      h2{font-size:28px}
+    }
+
+    /* ABOUT */
+    .about{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    .about-card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .milestone{display:flex;gap:12px;align-items:flex-start}
+    .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent-orange),var(--accent-blue));flex:0 0 auto;margin-top:6px}
+    .about p{color:var(--muted)}
+
+    /* COVERAGE */
+    .coverage{
+      display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:center;
+    }
+    .map-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .map-overlay{
+      position:absolute;left:12px;bottom:12px;background:linear-gradient(90deg,var(--accent-blue),var(--accent-orange));padding:10px 12px;border-radius:10px;color:#041117;font-weight:700;z-index:4;
+      box-shadow:0 10px 28px rgba(0,0,0,0.6)
+    }
+    .coverage-areas{background:linear-gradient(180deg,var(--card),transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .area{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.02)}
+    .area:last-child{border-bottom:0}
+
+    @media (max-width:900px){
+      .about{grid-template-columns:1fr}
+      .coverage{grid-template-columns:1fr}
+      .map-wrap{height:320px}
+    }
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+    .contact-form{background:linear-gradient(180deg,var(--card),transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,textarea,select{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;
+      resize:vertical;font-size:14px;margin-bottom:12px;
+    }
+    .form-actions{display:flex;gap:10px;align-items:center}
+    .foot-note{color:var(--muted);font-size:13px;margin-top:12px}
+
+    /* Reveal animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.3,1) 0s}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* footer */
+    footer{padding:30px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,0.02)}
+  </style>
+</head>
+<body>
+  <header aria-label="Main navigation">
+    <div class="nav" role="navigation" aria-label="Top">
+      <a class="brand" href="#hero" aria-label="NetCab home">
+        <div class="logo">N</div>
+        <div>
+          <h1 style="font-size:14px;margin:0">NetCab</h1>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">Kokopo, East New Britain</div>
+        </div>
+      </a>
+
+      <button class="hamburger" aria-expanded="false" aria-controls="main-nav" id="hamburger">☰</button>
+
+      <nav id="main-nav">
+        <a href="#hero">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="cta">Get Connected</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <span class="kicker">Premium Connectivity</span>
+          <h2 id="hero-title">Fast. Reliable. Everywhere — NetCab Fiber & Mobile</h2>
+          <p class="lead">Delivering high-speed fiber internet, mobile services, and tailored business solutions across East New Britain. Built for modern homes, schools and enterprises — backed by 24/7 local support.</p>
+
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">Check Plans</a>
+            <a href="#coverage" class="btn">View Coverage</a>
+            <a href="#services" class="btn">Our Services</a>
+          </div>
+
+          <div class="hero-stats" aria-hidden="true">
+            <div class="stat"><b>1 Gbps</b>Peak fiber speeds</div>
+            <div class="stat"><b>99.9%</b>Network uptime</div>
+            <div class="stat"><b>24/7</b>Local support</div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="device" id="parallaxDevice" aria-hidden="true">
+            <div class="glow"></div>
+            <div class="fiber-lines"></div>
+            <div class="signal">Fiber Ready • Kokopo</div>
+            <!-- abstract network lines -->
+            <svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;position:absolute;left:0;top:0;opacity:0.9">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#00a8ff"/><stop offset="1" stop-color="#00ffd5"/></linearGradient>
+                <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#ff7a18"/><stop offset="1" stop-color="#00a8ff"/></linearGradient>
+              </defs>
+              <g stroke="url(#g1)" stroke-width="2" fill="none" stroke-linecap="round">
+                <path d="M30 260 C120 160, 240 180, 320 120" opacity="0.22"/>
+                <path d="M50 220 C200 120, 360 160, 590 60" opacity="0.18"/>
+                <path d="M100 280 C180 220, 380 240, 560 160" stroke="url(#g2)" opacity="0.12"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <div class="section-title">
+        <div style="width:6px;height:36px;background:linear-gradient(180deg,var(--accent-cyan),var(--accent-blue));border-radius:4px"></div>
+        <div>
+          <h3 id="services-title">Services</h3>
+          <p>Comprehensive connectivity options for consumers, mobile users and businesses.</p>
+        </div>
+      </div>
+      <div class="services-grid">
+        <article class="service reveal">
+          <div class="icon">F</div>
+          <h4>Fiber Internet</h4>
+          <p>Symmetrical high-speed fiber to homes and businesses — scalable packages up to 1 Gbps with low latency and SLA-backed reliability.</p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">M</div>
+          <h4>Mobile Services</h4>
+          <p>Affordable mobile data and voice plans with strong local coverage, top-up options and bundled offers for families and travelers.</p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">B</div>
+          <h4>Business Solutions</h4>
+          <p>Managed connections, dedicated links, MPLS, VoIP, and secure connectivity for schools, clinics and enterprises.</p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">S</div>
+          <h4>Smart Home & IoT</h4>
+          <p>Robust home networking, Wi‑Fi design and IoT integration for modern living — installers and support included.</p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">C</div>
+          <h4>Customer Support</h4>
+          <p>Local 24/7 support center, fast provisioning, and proactive monitoring to keep your connection running smoothly.</p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">R</div>
+          <h4>Reliable Routing</h4>
+          <p>Redundant fiber routing and BGP-grade infrastructure to ensure minimal downtime and robust internet peering.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-title">
+        <div style="width:6px;height:36px;background:linear-gradient(180deg,var(--accent-orange),var(--accent-blue));border-radius:4px"></div>
+        <div>
+          <h3 id="about-title">About NetCab</h3>
+          <p>Locally owned, internationally engineered connectivity — committed to East New Britain communities and businesses.</p>
+        </div>
+      </div>
+
+      <div class="about">
+        <div class="about-card reveal">
+          <h4>Mission & Values</h4>
+          <p>To provide premium, reliable connectivity that empowers education, commerce and communication across East New Britain — with transparency, safety and community-first service.</p>
+
+          <div style="height:12px"></div>
+           <div class="timeline">
+            <div class="milestone">
+              <div class="dot"></div>
+              <div>
+                <strong>Local Presence</strong>
+                <div style="color:var(--muted);font-size:13px">Kokopo-based operations and local technical teams.</div>
+              </div>
+            </div>
+
+            <div class="milestone">
+              <div class="dot"></div>
+              <div>
+                <strong>Network First</strong>
+                <div style="color:var(--muted);font-size:13px">Investing in fiber and modern mobile infrastructure for stability.</div>
+              </div>
+            </div>
+
+            <div class="milestone">
+              <div class="dot"></div>
+              <div>
+                <strong>Customer-focused</strong>
+                <div style="color:var(--muted);font-size:13px">24/7 support, local billing, and tailored business SLAs.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="about-card reveal" aria-hidden="true">
+          <h4>Why NetCab</h4>
+          <ul style="padding-left:18px;color:var(--muted);margin:8px 0 0 0;line-height:1.6">
+            <li>Low-latency fiber backbone</li>
+            <li>Local staff, faster response</li>
+            <li>Flexible business-grade services</li>
+            <li>Transparent pricing and installs</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="coverage" aria-labelledby="coverage-title">
+      <div class="section-title">
+        <div style="width:6px;height:36px;background:linear-gradient(180deg,var(--accent-cyan),var(--accent-orange));border-radius:4px"></div>
+        <div>
+          <h3 id="coverage-title">Coverage Area</h3>
+          <p>Active and planned coverage across Kokopo and surrounding districts in East New Britain Province.</p>
+        </div>
+      </div>
+
+      <div class="coverage">
+        <div class="map-wrap reveal" style="min-height:360px">
+          <iframe
+            title="NetCab location map"
+            src="https://www.google.com/maps?q=Keanbot%20Stage%203,%20Kokopo,%20East%20New%20Britain%20Province,%20Papua%20New%20Guinea&output=embed"
+            style="width:100%;height:100%;border:0;display:block"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-overlay">Keanbot Stage 3, Kokopo • NetCab HQ</div>
+        </div>
+        <div class="coverage-areas reveal">
+          <h4 style="margin-top:0">Active Areas</h4>
+          <div class="area"><div>Kokopo Town</div><div style="color:var(--accent-cyan)">Fiber & Mobile</div></div>
+          <div class="area"><div>Bialla</div><div style="color:var(--muted)">Planned • 2026</div></div>
+          <div class="area"><div>Rabaul</div><div style="color:var(--muted)">Mobile</div></div>
+          <div class="area"><div>Gazelle Peninsula</div><div style="color:var(--muted)">Phased rollout</div></div>
+          <div style="height:14px"></div>           <p style="color:var(--muted);margin:0">Coverage map is illustrative. For address availability, contact our sales team for a tailored site survey.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="section-title">
+        <div style="width:6px;height:36px;background:linear-gradient(180deg,var(--accent-blue),var(--accent-cyan));border-radius:4px"></div>
+        <div>
+          <h3 id="contact-title">Contact Us</h3>
+          <p>Ready to connect? Reach out for plans, business quotes, or site surveys.</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-form reveal" id="contactForm" onsubmit="handleForm(event)" aria-label="Contact form">
+          <label for="name">Full name</label>
+          <input id="name" type="text" placeholder="Jane Doe" required />
+
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" placeholder="+675 7xx xxxx" />
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="name@example.com" required />
+          <label for="service">Interested in</label>
+          <select id="service" aria-label="Service selection">
+            <option>Fiber Internet</option>
+            <option>Mobile Plan</option>
+            <option>Business Solutions</option>
+            <option>Site Survey</option>
+          </select>
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Tell us about your needs..." ></textarea>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Send Inquiry</button>
+            <div style="color:var(--muted);font-size:13px">Or call: <strong style="color:var(--accent-cyan)">+675 7xx xxxx</strong></div>
+          </div>
+          <div class="foot-note">Office: Keanbot Stage 3, Kokopo • Hours: Mon–Fri 8:30–17:00</div>
+        </form>
+        <aside class="about-card reveal" aria-hidden="true">
+          <h4>NetCab HQ</h4>
+          <p style="color:var(--muted)">Keanbot Stage 3, Kokopo, East New Britain Province, Papua New Guinea</p>
+          <div style="height:12px"></div>          <strong style="display:block;color:var(--accent-cyan)">Sales</strong>
+          <div style="color:var(--muted)">sales@netcab.example • +675 7xx xxxx</div>
+          <div style="height:12px"></div>          <strong style="display:block;color:var(--accent-cyan)">Support</strong>
+          <div style="color:var(--muted)">support@netcab.example • +675 7xx yyyy</div>
+          <div style="height:14px"></div>          <div style="display:flex;gap:10px">
+            <a href="#" aria-label="Facebook" style="color:var(--muted)">🔵</a>
+            <a href="#" aria-label="Twitter" style="color:var(--muted)">🐦</a>
+            <a href="#" aria-label="LinkedIn" style="color:var(--muted)">💼</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="max-width:var(--max-width);margin:0 auto;padding:12px 20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="logo" style="width:36px;height:36px;font-size:16px">N</div>
+            <div style="text-align:left">
+              <div style="font-weight:700">NetCab</div>
+              <div style="font-size:13px;color:var(--muted)">Kokopo, East New Britain</div>
+            </div>
+          </div>
+          <div style="color:var(--muted);font-size:13px">© <span id="year"></span> NetCab. All rights reserved.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Small preamble per guidelines: Running interactive UI setup and animations.
+    // Navigation toggling
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('main-nav');
+    hamburger.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    // Smooth scroll offset adjustment for sticky header
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',(e)=>{
+        const targetId = a.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        if(!target) return;
+        e.preventDefault();
+        const headerOffset = document.querySelector('header').offsetHeight + 10;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({top,behavior:'smooth'});
+        // close mobile nav if open
+        if(nav.classList.contains('open')) nav.classList.remove('open'), hamburger.setAttribute('aria-expanded','false');
+      });
+    });
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){ ent.target.classList.add('visible'); io.unobserve(ent.target); }
+      });
+    },{threshold:0.12});
+    reveals.forEach(r=>io.observe(r));
+    // Parallax device subtle movement
+    const device = document.getElementById('parallaxDevice');
+    window.addEventListener('scroll', () => {
+      const rect = device.getBoundingClientRect();
+      const center = rect.top + rect.height/2 - window.innerHeight/2;
+      device.style.transform = `translateY(${center * -0.06}px)`;
+    }, {passive:true});
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const obsNav = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        const id = e.target.id;
+        const link = document.querySelector(`nav a[href="#${id}"]`);
+        if(e.isIntersecting){
+          navLinks.forEach(l=>l.style.color = 'var(--muted)');
+          if(link) link.style.color = 'var(--accent-cyan)';
+        }
+      });
+    }, {threshold:0.35});
+    sections.forEach(s=>obsNav.observe(s));
+    // Contact form handler (no backend) - local validation & nice microcopy
+    function handleForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const service = document.getElementById('service').value;
+      // Fake send with animation
+      const btn = e.target.querySelector('button');
+      const original = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = 'Sending...';
+      setTimeout(()=>{
+        btn.innerHTML = 'Sent ✓';
+        btn.style.background = 'linear-gradient(90deg,var(--accent-cyan),var(--accent-blue))';
+      },800);
+      setTimeout(()=>{
+        btn.innerHTML = original;
+        btn.disabled = false;
+      },2500);
+      // Show a quick toast (accessible alert)
+      const toast = document.createElement('div');
+      toast.setAttribute('role','status');
+      toast.style.position='fixed';
+      toast.style.right='18px';
+      toast.style.bottom='18px';
+      toast.style.padding='12px 16px';
+      toast.style.background='linear-gradient(90deg,var(--accent-blue),var(--accent-cyan))';
+      toast.style.color='#031219';
+      toast.style.borderRadius='12px';
+      toast.style.boxShadow='0 18px 36px rgba(0,0,0,0.5)';
+      toast.textContent = `Thanks ${name || 'there'} — we'll contact you about ${service}.`;
+      document.body.appendChild(toast);
+      setTimeout(()=>toast.remove(),4200);
+      e.target.reset();
+    }
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Accessibility: enable keyboard navigation for nav
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && nav.classList.contains('open')){
+        nav.classList.remove('open');
+        hamburger.setAttribute('aria-expanded','false');
+        hamburger.focus();
+      }
+    });
+    // Small performance: reduce motion respects
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(prefersReduced.matches){
+      document.querySelectorAll('*').forEach(el=>el.style.transition='none');
+    }
+  </script>
+</body>
+</html>
